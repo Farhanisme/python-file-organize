@@ -1,134 +1,92 @@
-# Python File Organizer 🧹
+# 🧹 Python File Organizer (Interactive CLI)
 
-A simple yet powerful Python script to automatically organize the files in any folder on your computer. It sorts files into categorized subfolders (like `Images`, `Documents`, `Archives`) based on their file extension, turning a messy folder into a clean and tidy one in seconds.
+[![Python Version](https://img.shields.io/badge/python-3.7%2B-blue.svg)](https://www.python.org/)
+[![Tool: Questionary](https://img.shields.io/badge/tool-questionary-orange.svg)](https://github.com/tmbo/questionary)
 
-This project is perfect for anyone looking to automate repetitive tasks and is a great example of how Python can be used for practical, everyday utility.
-
-## Features
--   **Organize Any Folder**: Unlike scripts hardcoded for "Downloads," this tool asks for the folder you want to clean.
--   **Smart Categorization**: Uses a dictionary to map file extensions to specific folder names.
--   **Fully Customizable**: Easily add new file types, change extensions, or rename category folders by editing one simple dictionary.
--   **Safe Operation**: Automatically creates category folders if they don't exist and only moves files, never folders.
--   **No Dependencies**: Uses only Python's built-in libraries, so no `pip install` is needed!
--   **Cross-Platform**: Works on Windows, macOS, and Linux.
+Alat otomatisasi berbasis CLI yang cerdas untuk merapikan folder berantakan dalam hitungan detik. Mengelompokkan file berdasarkan ekstensi ke dalam kategori yang terorganisir dengan antarmuka terminal yang interaktif.
 
 ---
 
-## 🚀 Setup and Usage
+## ✨ Fitur Unggulan
 
-Getting this script running is incredibly simple as it requires no external libraries.
-
-### Step 1: Get the Project Files
-Clone this repository to your local machine using Git, or simply download the `organizer_generalized.py` file.
-```bash
-git clone [https://github.com/your-username/python-file-organizer.git](https://github.com/your-username/python-file-organizer.git)
-cd python-file-organizer
-```
-
-### Step 2: How to Run the Organizer
-The script is interactive. You run it, and it will ask you for the path to the folder you want to organize.
-
-1.  **Open a Terminal** (Command Prompt, PowerShell, or Terminal on macOS/Linux).
-
-2.  **Navigate to the project directory** where you saved the script.
-    ```bash
-    # Example:
-    cd C:\Users\YourName\Documents\python-file-organizer
-    ```
-
-3.  **Run the script** using Python.
-    ```bash
-    python organizer_generalized.py
-    ```
-
-4.  **Provide the Folder Path**. The script will now prompt you with:
-    ```
-    Masukkan path lengkap ke folder yang ingin diorganisir:
-    ```
-    You now need to copy the path of the folder you want to clean and paste it here.
-
-    ---
-    #### **How to Easily Copy a Folder Path:**
-
-    * **On Windows 10/11:**
-        1.  Open File Explorer and navigate to the folder you want to organize. **Do not go inside it.**
-        2.  Hold down the **Shift** key and **Right-click** on the folder.
-        3.  Select **"Copy as path"** from the context menu. This copies the full path to your clipboard, including quotes.
-        
-        
-    * **On macOS:**
-        1.  Navigate to the folder in Finder.
-        2.  **Right-click** on the folder.
-        3.  Hold down the **Option (⌥)** key, and you will see "Copy as Pathname" in the menu. Click it.
-
-    ---
-
-5.  **Paste the Path and Press Enter**. Go back to your terminal, paste the path you copied, and press Enter.
-
-    > **⚠️ Windows Tip**: When you paste the path, it might include double quotes (e.g., `"C:\Users\YourName\Desktop\Messy-Folder"`). **You must delete the quotes** before pressing Enter, so it looks like this: `C:\Users\YourName\Desktop\Messy-Folder`.
-
-    The script will now begin the organization process.
+- 🎨 **Antarmuka Interaktif**: Menggunakan `questionary` untuk pengalaman memilih kategori dengan navigasi panah dan spasi (seperti CLI modern).
+- 📂 **Organisasi Rekursif**: Mampu menelusuri sub-folder secara mendalam untuk menarik file ke folder kategori utama.
+- 🛡️ **Penanganan Konflik**: Secara otomatis mendeteksi file dengan nama yang sama dan menambahkan *timestamp* unik untuk mencegah penimpaan data.
+- 🧹 **Smart Cleanup**: Fitur opsional untuk menghapus folder lama yang kosong setelah proses pengorganisasian selesai.
+- ⚙️ **Kategorisasi Luas**: Mendukung Gambar, Dokumen, Arsip, Executable, Audio, dan Video secara default.
 
 ---
 
-## 🎯 Expected Result
+## 🛠️ Tech Stack
 
-Once you run the script, you'll see a real-time log in your terminal showing what the script is doing.
-
-**Terminal Output Example:**
-```
-Memulai pengorganisasian folder: C:\Users\YourName\Desktop\Test-Folder
-
-Membuat folder baru: Images
-Memindahkan 'holiday_photo.png' -> ke folder 'Images'
-Membuat folder baru: Documents
-Memindahkan 'project_report.pdf' -> ke folder 'Documents'
-Memindahkan 'project_data.xlsx' -> ke folder 'Documents'
-Membuat folder baru: Archives
-Memindahkan 'old_files.zip' -> ke folder 'Archives'
-
-✅ Pengorganisasian selesai!
-```
-
-**Folder Structure Transformation:**
-
-* **Before:**
-    ```
-    - Test-Folder/
-      |-- holiday_photo.png
-      |-- project_report.pdf
-      |-- project_data.xlsx
-      |-- old_files.zip
-    ```
-
-* **After:**
-    ```
-    - Test-Folder/
-      |-- Images/
-      |   |-- holiday_photo.png
-      |-- Documents/
-      |   |-- project_report.pdf
-      |   |-- project_data.xlsx
-      |-- Archives/
-      |   |-- old_files.zip
-    ```
+- **Bahasa**: [Python 3.x](https://www.python.org/)
+- **Library CLI**: [Questionary](https://github.com/tmbo/questionary) (untuk input interaktif)
+- **Modul Standar**: 
+  - `os` & `shutil` (Manajemen file dan direktori)
+  - `time` (Timestamping & delay)
 
 ---
 
-## 🔧 Customization
+## 📁 Struktur Proyek
 
-You can easily teach the script to recognize new file types!
+```text
+python-file-organize/
+├── organizer.py        # Skrip utama aplikasi
+└── readme.md           # Dokumentasi proyek
 
-Open the `organizer_generalized.py` file and find the `file_mappings` dictionary. You can add new categories or add new extensions to existing ones.
-
-**Example: Adding a category for "Code":**
-```python
-file_mappings = {
-    "Images": [".jpg", ".jpeg", ".png", ".gif"],
-    "Documents": [".pdf", ".docx", ".txt"],
-    "Archives": [".zip", ".rar"],
-    "Code": [".py", ".js", ".html", ".css"],  # <-- New Category Added
-    # ... and so on
-}
 ```
-Save the file, and the next time you run the script, it will know how to organize your code files!
+
+---
+
+## 🚀 Memulai (Getting Started)
+
+### Prasyarat
+- Pastikan Anda sudah menginstal **Python 3.7** atau versi yang lebih baru.
+
+### Instalasi
+1. Clone repository ini:
+   ```bash
+   git clone https://github.com/Farhanisme/python-file-organize.git
+   cd python-file-organize
+   ```
+
+2. Instal dependensi yang dibutuhkan:
+   ```bash
+   pip install questionary
+   ```
+
+### Penggunaan
+1. Jalankan skrip:
+   ```bash
+   python organizer.py
+   ```
+2. Masukkan path lengkap folder yang ingin dirapikan (Contoh: `C:\Users\Downloads\MessyFolder`).
+3. Pilih kategori yang ingin dipindahkan menggunakan **Tombol Panah** dan **Spasi**. Tekan **Enter** untuk memulai.
+4. Konfirmasi penghapusan folder lama jika ditawarkan di akhir proses.
+
+---
+
+## 📋 Kategorisasi File
+
+| Kategori | Ekstensi yang Didukung |
+| :--- | :--- |
+| **Images** | .jpg, .jpeg, .png, .gif, .bmp, .svg |
+| **Documents** | .pdf, .docx, .txt, .xlsx, .pptx, .csv, dll. |
+| **Archives** | .zip, .rar, .7z, .tar, .gz |
+| **Audio** | .mp3, .wav, .aac, .m4a |
+| **Videos** | .mp4, .mkv, .avi, .mov |
+| **Executables** | .exe, .msi |
+
+---
+
+## 🤝 Kontribusi
+
+Kontribusi selalu terbuka! Jika Anda memiliki saran fitur atau menemukan bug, silakan:
+1. Fork repository ini.
+2. Buat branch fitur baru (`git checkout -b fitur/FiturKeren`).
+3. Commit perubahan Anda (`git commit -m 'Menambah fitur keren'`).
+4. Push ke branch (`git push origin fitur/FiturKeren`).
+5. Buka Pull Request.
+
+---
+
